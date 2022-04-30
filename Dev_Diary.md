@@ -19,3 +19,22 @@
   - Installation mit 18.04 erfolgreich
 - Verbinden des LRS mit ILIAS
 - Einrichten des Cronjobs für den www-data user: `php /var/www/html/ilias/cron/cron.php root mqb@dpu5vrz-grn6XAF ilias`
+
+### 30. April
+
+- Analyse des Lp2Lrs Plugins:
+  - Lernfortschritts-Daten werden per Event Hook vom Typ "Services/Tracking" abgefangen und in einer SQL-Tabelle abgelegt
+  - Daten werden per CronJob an das LRS gesendet
+- Analyse des ILIAS-Testmoduls
+  - Daten werden beim fortfahren per POST Request an ILIAS gesendet (alternativ auch per AutoSave)
+  - Erstellung eines Tst2Lrs Plugins für den EventHook Plugin Slot
+    - ILIAS-Testmodul triggert keine EventHooks
+      - Umsetzung analog zu Lp2Lrs nicht möglich
+- Schlussfolgerungen für Umsetzung des Tst2Lrs-Plugins analog zur H5P xAPI Schnittstelle
+  - Selection-Statements nur über Client-Side JavaScript umsetzbar
+    - indiviudelle Implementierung für jeden einzelnen Fragetypen nötig
+    - Backend in ILIAS erforderlich
+      - (Nutzung des Backends für das H5P Plugin der Internetlehrer GmbH?)
+  - Validierung der Antworten erst nach der Abgabe sinnvoll
+    - Umsetzung über CronJob der die Ergebnisse abruft
+
