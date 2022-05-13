@@ -32,9 +32,26 @@
       - Umsetzung analog zu Lp2Lrs nicht möglich
 - Schlussfolgerungen für Umsetzung des Tst2Lrs-Plugins analog zur H5P xAPI Schnittstelle
   - Selection-Statements nur über Client-Side JavaScript umsetzbar
-    - indiviudelle Implementierung für jeden einzelnen Fragetypen nötig
+    - individuelle Implementierung für jeden einzelnen Fragetypen nötig
     - Backend in ILIAS erforderlich
       - (Nutzung des Backends für das H5P Plugin der Internetlehrer GmbH?)
   - Validierung der Antworten erst nach der Abgabe sinnvoll
     - Umsetzung über CronJob der die Ergebnisse abruft
 
+### 3. Mai
+
+- Fokus auf Erfassung der Ergebnisse und Validierung der Korrektheit dieser nach der Abgabe
+
+### 6. Mai
+
+- Meeting mit der Internetlehrer GmbH
+  - Vorstellung des neuen Plugins das einen Background Task statt eines CronJobs nutzt
+  - Vorschlag der Einfügung eines zusätzlichen Event Hooks für das Abgreifen der Daten
+
+### 13. Mai
+
+- Suchen einer Stelle zum Einfügen des Event Hooks in das Testmodul
+  - Hinzufügen an das Ende der Funktion `performTestPassFinishedTasks` in der Klasse `class.ilTestPlayerAbstractGUI`
+- Evaluation diverser Möglichkeiten zum Abgreifen der Antwortdaten via Tst2Lrs Plugin
+  - Fehler beim Abgreifen der Antwortergebnisse: `Integrity constraint violation: 1048 Column 'active_fi' cannot be null`
+    - Evt. zeitverzögerte Auswertung nötig via CronJob oder Background Task
