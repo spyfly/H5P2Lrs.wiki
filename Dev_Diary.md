@@ -55,3 +55,39 @@
 - Evaluation diverser Möglichkeiten zum Abgreifen der Antwortdaten via Tst2Lrs Plugin
   - Fehler beim Abgreifen der Antwortergebnisse: `Integrity constraint violation: 1048 Column 'active_fi' cannot be null`
     - Evt. zeitverzögerte Auswertung nötig via CronJob oder Background Task
+
+### 15. Mai
+
+- Fehler beim Abgreifen der Antwortergebnisse wurde durch fehlerhafte Parameterübergabe herbeigeführt
+- Erste Möglichkeit zum Abrufen der Testdaten gefunden:
+  - Erstellung eines `ilObjTest` und Abrufen der Testergebnisse via `->getTestResult`
+  - Genaue Ergebnisse und Antworten über `ilObjTestGUI` und dann `->object->createQuestionGUI` und `->getSolutionOutput($active_id, $pass, ...)`
+    - Nachteile: 
+      - HTML Parsing erforderlich (Overhead)
+      - Question Type spezifisch
+      - Zwei Aufrufe nötig, `$show_correct_solution` mit false/true für Nutzerantwort/korrekte Lösung
+    - Vorteile:
+      - Komplette Auswertung analog zu H5P answered statement möglich
+  - Alternative Auswertungsmöglichkeit über den Direktzugriff auf die Rohdaten
+    - Nachteile:
+      - Größerer Arbeitsaufwand, da nicht direkt ersichtlich wie sich die Nutzerantwort/korrekte Lösung auslesen lässt
+      - Codeduplizierung, da bestehender Anzeigecode von ILIAS nicht zum Einsatz kommen kann
+    - Vorteile
+      - Kein HTML Parsing nötig (Efficency)
+- Offene Fragen für das nächste Meeting (17. Mai)
+  - Festlegung auf ein MVP
+    - Welche Daten **müssen** in das LRS via xAPI übertragen werden?
+      - einfach ermittelbar
+        - erreichte Punktzahl, Maximalpunktzahl (pro Frage/gesamt)
+        - bestanden? (gesamt)
+      - mittlere Komplexität
+        - Name des Tests (gesamt)
+        - Fragestellung (pro Frage)
+        - Name der Frage (pro Frage)
+        - Beschreibung der Frage (pro Frage)
+      - hohe Komplexität (Umsetzung Fragetypspezifisch)
+        - alle Antwortmöglichkeiten mit Beschreibung (pro Frage)
+        - korrekte Antwortmöglichkeit(en) (pro Frage)
+        - ausgewählte Antwortmöglichkeit des Prüflings (pro Frage)
+    - Welche Fragetypen sollen unterstützt werden? (nur für Daten mit hoher Komplexität erforderlich)
+
