@@ -91,3 +91,16 @@
         - ausgewählte Antwortmöglichkeit des Prüflings (pro Frage)
     - Welche Fragetypen sollen unterstützt werden? (nur für Daten mit hoher Komplexität erforderlich)
 
+### 19. Mai
+
+- Generierung von xAPI Statements für den Testabschluss
+  - Beispiel Statement: ```{"timestamp":"2022-05-19T18:12:10.000000+02:00","actor":{"objectType":"Agent","mbox":"mailto:[6@f269323f-fa99-4102-81fa-2e6ee79d13e8.ilias](mailto:6@f269323f-fa99-4102-81fa-2e6ee79d13e8.ilias)","name":"root user"},"verb":{"id":"http:\/\/[adlnet.gov](http://adlnet.gov/)\/expapi\/verbs\/completed","display":{"en-US":"completed"}},"result":{"score":{"scaled":0.5,"raw":1,"min":0,"max":2},"completion":true,"success":true},"object":{"id":"http:\/\/ilias.local\/f269323f-fa99-4102-81fa-2e6ee79d13e8\/486","definition":{"name":{"en-US":"CPU Architectures"},"type":"http:\/\/[adlnet.gov](http://adlnet.gov/)\/expapi\/activities\/module","description":{"en-US":"Test regarding the latest cpu architectures"}}},"context":{"contextActivities":[]}}```
+
+### 21. Mai
+
+- Fehler beim Einfügen der generierten xAPI Statements für den Testabschluss in den Locker LRS
+  - context darf nicht leer sein
+    - context variable auskommentiert
+      - Success
+- Abrufen der Nutzerauswhl für `assSingleChoice` und `assNumeric`
+  - Später auslesen der sonstigen Parameter, analog zu H5P
