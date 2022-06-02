@@ -104,3 +104,32 @@
       - Success
 - Abrufen der Nutzerauswhl für `assSingleChoice` und `assNumeric`
   - Später auslesen der sonstigen Parameter, analog zu H5P
+
+### 24. Mai
+
+- Fix für die Context Details des Tests
+  - Abruf der Testergebnisse via `ref_id` statt `obj_id`
+- Cleanup der `ilTst2LrsXapiStatement` Klasse
+  - Entfernen von redundantem Code
+- Hinzufügen von xAPI Statements für die einzelnen Antworten
+  - Klasse `ilTst2LrsXapiTestResponseStatement`
+  - Rückgabe des Ergebnisses `score`
+    - `completion` wenn Test final abgeschlossen
+    - `success` wenn der gesamte Test bestanden ist
+  - Rückgabe von `context`
+    - Parent (Testobjekt)
+  - Rückgabe von `object`
+    - `id` besteht aus Test-ID + `/` + Question-ID
+    - weiterhin Rückgabe des Namens der Frage
+
+### 2. Juni
+
+- Ergänzung der Klasse `ilTst2LrsXapiTestResponseStatement`
+
+  - Modifikation der `score`
+    - Rückgabe von `completion` = `true`, wenn die Frage auch beantwortet wurde (analog zu H5P)
+  - Ergänzung der `choices`
+    - Anzeige der möglichen Choices
+    - Anzeige der korrekten Auswahlmöglichkeiten
+
+  
